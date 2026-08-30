@@ -5,6 +5,7 @@ import (
 	"fmt"
 )
 
-func End() {
+func End(tasks []Task, path string) {
+	SaveTasks(tasks, path)
 	fmt.Println("======Exit!======")
 }

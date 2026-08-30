@@ -5,21 +5,21 @@ import(
 	"fmt"
 )
 
-func Menu() {
+func Menu(tasks []Task, path string) {
 	for {
 		printMenuHeader()	//显示菜单
 		choice := readChoice()//读取用户输入
 		switch choice {
 		case 1:
-			addTask()
+			tasks = AddTasks(&tasks)		//添加任务
 		case 2:
-			queryTask()
+			QueryTasks(tasks)		//查看任务
 		case 3:
-			markTask()
+			MarkTasks(tasks)		//标记任务完成
 		case 4:
-			delTask()
+			DelTasks(&tasks)		//删除任务
 		case 5:
-			saveTask()
+			End(tasks, path)		//保存并退出
 			return
 		default:
 			fmt.Println("无效选项，请重新输入")

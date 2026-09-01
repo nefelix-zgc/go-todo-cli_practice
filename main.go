@@ -42,7 +42,7 @@ func LoadFile(path string) ([]Task, error){
 }
 
 func main() {
-	path := "D:/code/Project/practice/ToDoCLI/tasks.json"
+	path := "./tasks.json"
 	tasks, err := LoadFile(path)
 	if err != nil {
         fmt.Println("错误:", err)

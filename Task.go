@@ -32,6 +32,11 @@ func MarkTasks(tasks []Task) {
 	fmt.Println("请输入已完成任务ID：")
 	var id int
 	fmt.Scan(&id)
+	id = id - 1
+	 if id < 0 || id >= len(tasks) {
+        fmt.Println("无效的任务编号")
+        return
+    }
 	tasks[id - 1].Done = true
 	fmt.Println("已标记")
 }

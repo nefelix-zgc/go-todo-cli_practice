@@ -3,7 +3,31 @@ package main
 
 import(
 	"fmt"
+	"bufio"
+	"os"
+	"strconv"
+	"strings"
 )
+
+//readInt 循环读取，直到用户输入一个有效的整数
+func readInt(prompt string) int {
+	reader := bufio.NewReader(os.Stdin)
+	for {
+		fmt.Print(prompt)
+		input, err := reader.ReadString('\n')
+		if err != nil {
+			fmt.Println("读取输入失败，请重试")
+			continue
+		}
+		input = strings.TrimSpace(input)
+		num, err := strconv.Atoi(input)
+		if err != nil {
+			fmt.Println("请输入有效数字")
+			continue
+		}
+		return num
+	}
+}
 
 func Menu(tasks []Task, path string) {
 	for {
@@ -40,7 +64,5 @@ func printMenuHeader() {
 
 //读取用户输入
 func readChoice() int {
-	var choice int
-	fmt.Scan(&choice)
-	return choice
+	return readInt("")
 }

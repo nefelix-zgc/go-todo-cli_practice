@@ -29,11 +29,8 @@ func QueryTasks(tasks []Task) {
 
 //标记任务完成
 func MarkTasks(tasks []Task) {
-	fmt.Println("请输入已完成任务ID：")
-	var id int
-	fmt.Scan(&id)
-	id = id - 1
-	 if id < 0 || id >= len(tasks) {
+	id := readInt("输入已完成任务ID：")
+	 if id < 1 || id >= len(tasks) {
         fmt.Println("无效的任务编号")
         return
     }
@@ -43,9 +40,7 @@ func MarkTasks(tasks []Task) {
 
 //删除任务
 func DelTasks(tasks *[]Task) {
-	fmt.Println("请输入删除任务的ID：")
-	var id int
-	fmt.Scan(&id)
+	id := readInt("输入删除任务ID：")
 	id = id - 1
 	 if id < 0 || id >= len(*tasks) {
         fmt.Println("无效的任务编号")
